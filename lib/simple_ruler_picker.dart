@@ -250,22 +250,25 @@ class _HorizontalPointer extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(
-            selectedValue.toString(),
-            style: TextStyle(
-              fontSize: 12,
+          // Text(
+          //   selectedValue.toString(),
+          //   style: TextStyle(
+          //     fontSize: 12,
+          //     color: selectedColor,
+          //   ),
+          // ),
+          // Icon(
+          //   Icons.arrow_right,
+          //   color: selectedColor,
+          //   size: 24,
+          // ),
+          Container(
+            height: 8,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(30),
               color: selectedColor,
             ),
-          ),
-          Icon(
-            Icons.arrow_right,
-            color: selectedColor,
-            size: 24,
-          ),
-          Container(
-            height: 2,
             width: longLineHeight,
-            color: selectedColor,
           ),
           SizedBox(
             width: scaleLabelWidth + scaleBottomPadding,
@@ -298,23 +301,25 @@ class _VerticalPointer extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(
-            selectedValue.toString(),
-            style: TextStyle(
-              fontSize: 12,
-              color: selectedColor,
-            ),
-          ),
-          Icon(
-            Icons.arrow_drop_down,
-            color: selectedColor,
-            size: 24,
-          ),
+          // Text(
+          //   selectedValue.toString(),
+          //   style: TextStyle(
+          //     fontSize: 12,
+          //     color: selectedColor,
+          //   ),
+          // ),
+          // Icon(
+          //   Icons.arrow_drop_down,
+          //   color: selectedColor,
+          //   size: 24,
+          // ),
           Container(
             height: longLineHeight,
-            width: 2,
-            color: selectedColor,
-          ),
+            width: 8,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(30),
+              color: selectedColor,
+            ),          ),
           SizedBox(
             height: scaleLabelSize + scaleBottomPadding,
           ),
@@ -395,7 +400,7 @@ class _RulerPainter extends CustomPainter {
     if (value % 10 == 0) {
       final TextPainter textPainter = TextPainter(
         text: TextSpan(
-          text: '$value',
+          text: '$value' ,
           style: TextStyle(
             color: value == selectedValue ? selectedColor : labelColor,
             fontSize: scaleLabelSize,
